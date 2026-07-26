@@ -10,7 +10,8 @@ Human-in-the-Loop.
 
 🌐 [rawkeep.com](https://rawkeep.com) · ✉️ hi@rawkeep.com · 📍 Köln/Rösrath
 
-Diese Seite gibt es auch als Web-Ansicht: [`index.html`](./index.html).
+Diese Seite gibt es auch als Web-Ansicht: **[portfolio.rawkeep.com](https://portfolio.rawkeep.com)**
+(Quelle: [`index.html`](./index.html)).
 
 **Legende:** 🟢 Live · 🔓 Open Source · 📦 Produkt (Quellcode nicht öffentlich) · 🧪 Werkzeug/Prototyp
 
