@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio — Rawkeep</title>
+<meta name="description" content="Portfolio von Rawkeep: KI-Agenten, RAG-Wissenssysteme und maßgeschneiderte Apps für Export, Logistik, Immobilien und Westafrika. Lokal-first, DSGVO by design.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Portfolio — Rawkeep">
+<meta property="og:description" content="KI-Agenten, RAG-Wissenssysteme und maßgeschneiderte Apps, die Geschäftsprozesse end-to-end übernehmen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rawkeep.com">
+<style>
+:root{
+  --bg:#07120d; --bg2:#0a1712; --panel:#0d1d15; --panel2:#122619;
+  --line:#203729; --line2:#2c4a37;
+  --ink:#edf5ee; --muted:#9ab3a3; --dim:#70907e;
+  --gold:#d3f566; --gold2:#95dd33; --gold-soft:#eeffb4;
+  --orange:#f0a05c; --cyan:#52e0ae; --green:#4ce598;
+  --r:18px; --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 22px}
+a{color:var(--gold); text-decoration:none}
+a:hover{color:var(--gold-soft)}
+:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px}
+.skip{position:absolute; left:-9999px}
+.skip:focus{left:22px; top:14px; z-index:99; background:var(--panel2); padding:10px 16px; border-radius:10px}
+
+/* Kopf */
+header{border-bottom:1px solid var(--line); background:rgba(7,18,13,.86); backdrop-filter:blur(8px); position:sticky; top:0; z-index:20}
+header .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px}
+.logo{display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:700; letter-spacing:-.2px}
+.logo img{width:30px; height:30px; display:block}
+.logo span{color:var(--gold)}
+.homelink{color:var(--muted); font-size:14.5px}
+.homelink:hover{color:var(--gold)}
+
+/* Einstieg */
+.intro{padding:64px 0 40px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.eyebrow{display:inline-block; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold);
+  border:1px solid var(--line2); border-radius:999px; padding:5px 13px; margin-bottom:20px}
+h1{font-size:clamp(30px,5.2vw,48px); line-height:1.12; letter-spacing:-.02em; margin:0 0 18px; font-weight:700}
+h1 .grad{background:linear-gradient(100deg,var(--gold-soft),var(--gold) 45%,var(--gold2));
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.lead{max-width:64ch; color:var(--muted); font-size:17.5px; margin:0 0 26px}
+.principle{max-width:64ch; border-left:3px solid var(--gold); padding:2px 0 2px 16px; margin:0 0 28px; color:var(--ink)}
+.principle b{color:var(--gold-soft)}
+.meta{display:flex; flex-wrap:wrap; gap:10px 20px; color:var(--dim); font-size:14.5px}
+
+/* Zahlen */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:34px 0 0}
+.stat{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+.stat b{display:block; font-size:26px; line-height:1.2; color:var(--gold)}
+.stat span{font-size:13.5px; color:var(--muted)}
+
+/* Filter */
+.filters{position:sticky; top:64px; z-index:15; background:rgba(7,18,13,.92); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line); padding:14px 0}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{background:var(--panel); color:var(--muted); border:1px solid var(--line2); border-radius:999px;
+  padding:7px 15px; font:inherit; font-size:14px; cursor:pointer; transition:.15s}
+.chip:hover{color:var(--ink); border-color:var(--gold2)}
+.chip[aria-pressed="true"]{background:var(--gold); border-color:var(--gold); color:#07120d; font-weight:600}
+
+/* Abschnitte */
+section.group{padding:46px 0 8px; scroll-margin-top:130px}
+.group h2{font-size:23px; letter-spacing:-.01em; margin:0 0 6px; display:flex; align-items:center; gap:10px}
+.group h2::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--gold); flex:none}
+.group .note{color:var(--muted); margin:0 0 22px; max-width:72ch; font-size:15.5px}
+
+/* Karten */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr)); gap:14px}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:20px;
+  display:flex; flex-direction:column; gap:11px; transition:border-color .18s, transform .18s, background .18s}
+.card:hover{border-color:var(--line2); background:var(--panel2); transform:translateY(-2px)}
+.card.star{border-color:var(--gold2)}
+.card h3{margin:0; font-size:17.5px; letter-spacing:-.01em; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.card h3 .flag{font-size:13px; color:var(--gold); font-weight:600; letter-spacing:.06em}
+.card p{margin:0; color:var(--muted); font-size:15px; flex:1}
+.card p.stack,.card p.pills{flex:none}
+.stack{color:var(--dim); font-size:13px; letter-spacing:.01em}
+.pills{display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:3px}
+.pill{font-size:12.5px; border-radius:999px; padding:4px 11px; border:1px solid var(--line2); color:var(--muted); white-space:nowrap}
+.pill.live{color:var(--green); border-color:rgba(76,229,152,.4); background:rgba(76,229,152,.08)}
+.pill.oss{color:var(--gold); border-color:rgba(211,245,102,.4); background:rgba(211,245,102,.07)}
+.pill.prod{color:var(--orange); border-color:rgba(240,160,92,.35); background:rgba(240,160,92,.07)}
+.pill.tool{color:var(--cyan); border-color:rgba(82,224,174,.32); background:rgba(82,224,174,.06)}
+a.pill:hover{color:var(--gold-soft); border-color:var(--gold)}
+.empty{color:var(--muted); padding:26px 0; display:none}
+
+/* Prinzipien */
+.how{padding:52px 0; margin-top:44px; border-top:1px solid var(--line); background:var(--bg2)}
+.how h2{font-size:23px; margin:0 0 22px}
+.how ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px}
+.how li{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
+.how b{display:block; color:var(--gold-soft); margin-bottom:5px; font-size:15.5px}
+.how span{color:var(--muted); font-size:14.5px}
+
+footer{border-top:1px solid var(--line); padding:34px 0 46px; color:var(--dim); font-size:14.5px}
+footer .row{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center}
+
+@media (max-width:640px){
+  .intro{padding:44px 0 32px}
+  .filters{top:0; position:static}
+  section.group{scroll-margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card{transition:none}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#portfolio">Zum Portfolio springen</a>
+
+<header>
+  <div class="wrap">
+    <span class="logo"><img src="icon.svg" alt="">rawkeep<span>.</span></span>
+    <a class="homelink" href="https://rawkeep.com">rawkeep.com&nbsp;→</a>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Von manuell zu <span class="grad">autonom.</span></h1>
+    <p class="lead">KI-Agenten, RAG-Wissenssysteme und maßgeschneiderte Apps, die
+      Geschäftsprozesse end-to-end übernehmen — vom PDF-Import bis zum fertigen
+      Dokument. Lokal-first, DSGVO by design, Human-in-the-Loop.</p>
+    <p class="principle">Prinzip in allem hier: <b>das LLM schlägt vor, der Code
+      entscheidet.</b> Entscheidungen, Grenzwerte und Sperren liegen in
+      deterministischem Code — das Sprachmodell formuliert, es entscheidet nicht.</p>
+    <p class="meta"><span>📍 Köln/Rösrath</span><span>✉️ <a href="mailto:hi@rawkeep.com">hi@rawkeep.com</a></span><span>🌐 <a href="https://rawkeep.com">rawkeep.com</a></span></p>
+
+    <div class="stats">
+      <div class="stat"><b>40</b><span>Projekte in sechs Domänen</span></div>
+      <div class="stat"><b>5</b><span>Produkte live in Betrieb</span></div>
+      <div class="stat"><b>30</b><span>Repositories öffentlich</span></div>
+      <div class="stat"><b>196</b><span>Länder Zoll- &amp; Exportwissen</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="filters">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Portfolio nach Domäne filtern">
+      <button class="chip" type="button" data-filter="alle" aria-pressed="true">Alle</button>
+      <button class="chip" type="button" data-filter="export" aria-pressed="false">Export &amp; Logistik</button>
+      <button class="chip" type="button" data-filter="ki" aria-pressed="false">KI &amp; Agenten</button>
+      <button class="chip" type="button" data-filter="bau" aria-pressed="false">Immobilien &amp; Handwerk</button>
+      <button class="chip" type="button" data-filter="consumer" aria-pressed="false">Alltag</button>
+      <button class="chip" type="button" data-filter="afrika" aria-pressed="false">Westafrika</button>
+      <button class="chip" type="button" data-filter="tools" aria-pressed="false">Werkzeuge</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="portfolio">
+
+  <!-- EXPORT -->
+  <section class="group" data-group="export" id="export">
+    <h2>Export, Handel &amp; Logistik</h2>
+    <p class="note">Das Kerngeschäft: Außenhandel, Zoll, Compliance und Dokumente —
+      Fachwissen aus dem Groß- und Außenhandel, in Software gegossen.</p>
+    <div class="grid">
+
+      <article class="card star">
+        <h3>EIS — Export Import Suite <span class="flag">FLAGGSCHIFF</span></h3>
+        <p>Export-Logistik-Plattform für 196 Länder und 46+ Dokumentarten: Zoll- und
+          Sanktions-Compliance, autonomer KI-Modus mit lokalem LLM und Freigabe durch
+          den Menschen, SAP-Anbindung.</p>
+        <p class="stack">HTML-Monolith + React · Express/SQLite · Fly.io</p>
+        <p class="pills"><a class="pill live" href="https://eis.rawkeep.com">Live ↗</a><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>Export Afrika Pro</h3>
+        <p>Desktop- und Mobil-Generation des Flaggschiffs — eine einzige Datei,
+          offline lauffähig, als Electron- und Capacitor-Build.</p>
+        <p class="stack">HTML · Electron · Capacitor</p>
+        <p class="pills"><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>RAQ Sales</h3>
+        <p>Mandantenfähige Vertriebsplattform auf dem Export-Unterbau: Pipeline, CRM,
+          Angebote und Rechnungen — offline-first und verschlüsselt.</p>
+        <p class="stack">Offline-first HTML · Express/SQLite</p>
+        <p class="pills"><a class="pill live" href="https://sales.rawkeep.com">Live ↗</a><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>Welt Export-Karten</h3>
+        <p>197 Länder als interaktive Sammelkarten: Dokumente, Zoll, HS-Codes,
+          Incoterms, Frachtrouten, Ländervergleich und KI-Export-Assistent.</p>
+        <p class="stack">Statisch · Express · Stripe · Fly.io</p>
+        <p class="pills"><a class="pill live" href="https://karten.rawkeep.com">Live ↗</a><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>Anfragen-App</h3>
+        <p>Frachtanfragen, Paletten- und Containerkalkulation für den
+          Export-Vertrieb — offline-first PWA.</p>
+        <p class="stack">Vanilla JS PWA · GitHub Pages</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/anfragen-app">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Switcher</h3>
+        <p>Bildlicher Import/Export-Assistent für 196 Länder: Pflicht-Checklisten,
+          DE/EN/FR, druckbar, komplett offline.</p>
+        <p class="stack">Single-File HTML</p>
+        <p class="pills"><span class="pill tool">Werkzeug</span></p>
+      </article>
+
+      <article class="card">
+        <h3>EIS DocMacros</h3>
+        <p>Export-Dokumente (CoC, CAD, Versandauftrag, Labels, Gefahrgut IMO/IATA)
+          per Klick als PDF im Corporate Design — Daten direkt aus Excel.</p>
+        <p class="stack">Excel-/Word-VBA</p>
+        <p class="pills"><span class="pill tool">Werkzeug</span></p>
+      </article>
+
+      <article class="card">
+        <h3>SAP Joule Agent &amp; Export-MCP</h3>
+        <p>Dokumentprüfung mit deterministischer Decision-Engine, Prozess-Modellierung
+          mit BPMN-/n8n-Export und ein MCP-Server, der zehn Export-Werkzeuge an
+          Claude Desktop, Cursor &amp; Co. andockt.</p>
+        <p class="stack">Python · Pydantic · MCP</p>
+        <p class="pills"><span class="pill tool">Prototyp</span></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- KI -->
+  <section class="group" data-group="ki" id="ki">
+    <h2>KI-Plattformen, Agenten &amp; Engines</h2>
+    <p class="note">Systeme, die selbst arbeiten — und deren Grenzen im Code stehen,
+      nicht im Prompt.</p>
+    <div class="grid">
+
+      <article class="card star">
+        <h3>ProzessOS <span class="flag">AUSHÄNGESCHILD</span></h3>
+        <p>KI-Betriebssystem für Unternehmensprozesse: modellieren, ausführen,
+          verdiente Autonomie in vier Stufen, Audit-Chain, BPMN-/n8n-Export,
+          Human-in-the-Loop.</p>
+        <p class="stack">Python · Pydantic · FastAPI · SQLite</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/ProzessOS">Open Source ↗</a></p>
+      </article>
+
+      <article class="card star">
+        <h3>GroundedRAG <span class="flag">AUSHÄNGESCHILD</span></h3>
+        <p>RAG ohne Halluzination: jede Antwort ist quellenverifiziert oder wird
+          verweigert. Die Gates stehen im Code, nicht im Prompt.</p>
+        <p class="stack">Python · SQLite/FTS5 · Ollama</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/grounded-rag">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Copilot Enterprise</h3>
+        <p>Experten-Toolkit für GitHub Copilot im Unternehmen: Readiness-Assessment,
+          Governance- und DSGVO-Prüfung, Rollout-Planung, Metriken und Seat-Hygiene —
+          Auswertung ausschließlich aggregiert.</p>
+        <p class="stack">Python · Pydantic · MCP</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/copilot-enterprise">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Content-Pilot</h3>
+        <p>Deutsches KI-Content-Studio: eine Idee wird zu plattformgerechten Posts.
+          Die Zeichenlimits erzwingt der Code, nicht das Modell.</p>
+        <p class="stack">Python · CLI + Web-UI</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/content-pilot">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>VPS-Arena</h3>
+        <p>Always-on KI-Agent auf einem VPS, der Software-Builds on demand erzeugt;
+          ein SQLite-Knowledge-Graph dient als Gedächtnis.</p>
+        <p class="stack">Python · SQLite · Ollama</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/vps-arena">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Folder-Agent</h3>
+        <p>Ein Agent, fest gebunden an genau einen lokalen Datenordner: liest PDF und
+          Excel und arbeitet nur mit dem, was dort liegt.</p>
+        <p class="stack">Node · Express · Claude API</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/folder-agent">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>devteam</h3>
+        <p>Autonomes Dev-Agenten-Team: Auftrag rein, getestetes und committetes
+          Projekt raus. LLM-Rollen entwerfen und schreiben, deterministische Gates
+          entscheiden.</p>
+        <p class="stack">Python · Claude/Ollama · Web-UI</p>
+        <p class="pills"><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>Workflow-Engine</h3>
+        <p>Selbstlernende Workflow-Engine mit Reifegradmodell (Observer → Autonomous)
+          und Export-Fachmodul — der Vorläufer von ProzessOS.</p>
+        <p class="stack">Python · FastAPI · ChromaDB</p>
+        <p class="pills"><span class="pill tool">Prototyp</span></p>
+      </article>
+
+      <article class="card">
+        <h3>AGENTIC</h3>
+        <p>Domain-isolierte Multi-Agent-Plattform: 36 autonome Agenten mit
+          Tool-Use-Loop, Cron-Scheduler, Audit-Log und sechs Steuerungskanälen.</p>
+        <p class="stack">Python · Claude API · Docker</p>
+        <p class="pills"><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>OrgMind</h3>
+        <p>Lokale KI-Wissensplattform fürs Unternehmen: RAG-Chat, 25
+          Enterprise-Module, 2FA und RBAC, 100 % offline, EU-AI-Act-Dokumentation.</p>
+        <p class="stack">React · FastAPI · ChromaDB · Ollama</p>
+        <p class="pills"><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>Mythos</h3>
+        <p>KI-Content-Fabrik: Text, Bild und Video erzeugen, planen und auf
+          Plattformen veröffentlichen.</p>
+        <p class="stack">React · Express · Multi-LLM</p>
+        <p class="pills"><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>BrokerPilot</h3>
+        <p>KI-Copilot für Broker, Banker und Investoren: Leads, Marktanalyse,
+          Kampagnen, Client-Portal.</p>
+        <p class="stack">React · Express · LangGraph</p>
+        <p class="pills"><span class="pill prod">Produkt</span></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- BAU -->
+  <section class="group" data-group="bau" id="bau">
+    <h2>Immobilien, Bau &amp; Handwerk</h2>
+    <p class="note">Verwaltung, Vermietung und Sichtbarkeit für Betriebe, die mit
+      Objekten und Gerät arbeiten.</p>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Immodular</h3>
+        <p>Enterprise-Immobilienverwaltung: OCR-Rechnungserfassung, Buchhaltung,
+          KI-Auswertung, mehrsprachige Oberfläche.</p>
+        <p class="stack">Django · React · Redis</p>
+        <p class="pills"><a class="pill live" href="https://immodular.rawkeep.com">Live ↗</a><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>Gerüst-Verleih</h3>
+        <p>Online-Mietsystem-Template: Katalog, Verfügbarkeit, Mietkorb und Admin —
+          übertragbar auf andere Verleihbetriebe.</p>
+        <p class="stack">React · Express · SQLite</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/geruest-verleih">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Muthandcraft</h3>
+        <p>SEO-optimierte Website für einen Full-Service-Handwerksbetrieb.</p>
+        <p class="stack">Statisch</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/Muthandcraft">Open Source ↗</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CONSUMER -->
+  <section class="group" data-group="consumer" id="consumer">
+    <h2>Alltag &amp; Consumer</h2>
+    <p class="note">Apps für Menschen statt für Abteilungen — dieselben Prinzipien,
+      kleinerer Maßstab.</p>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Smart Meal</h3>
+        <p>KI-Essensberater mit Allergie-Sicherheit, Fridge-Mode und Wochenplan —
+          offline-fähig, ohne Tracking.</p>
+        <p class="stack">React · Express/SQLite · Fly.io</p>
+        <p class="pills"><a class="pill live" href="https://smartmeal.rawkeep.com">Live ↗</a><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>Circle Keeper</h3>
+        <p>Beziehungs-CRM: Balance-Monitor, Introvert-Mode und smarte Reminder.</p>
+        <p class="stack">React · Express · Multi-LLM (BYOK)</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/circle-keeper">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Care-Diary</h3>
+        <p>Lokal-first Gesundheitsverlauf für chronisch Erkrankte und Angehörige —
+          alle Daten bleiben im Browser. Die App dokumentiert, der Arzt entscheidet.</p>
+        <p class="stack">TypeScript · PWA · IndexedDB</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/care-diary">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>FlipFlow Pro</h3>
+        <p>Arbitrage-Engine über eBay, Etsy, Kleinanzeigen und Vinted mit KI-Scoring
+          und Chrome-Extension.</p>
+        <p class="stack">React · Express</p>
+        <p class="pills"><span class="pill prod">Produkt</span></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- AFRIKA -->
+  <section class="group" data-group="afrika" id="afrika">
+    <h2>Westafrika-Ökosystem</h2>
+    <p class="note">Software für Märkte, in denen Netz teuer und Strom unzuverlässig
+      ist: offline-first, FR/EN, ohne Build-Werkzeug lauffähig.</p>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Togo Logistics</h3>
+        <p>Last-Mile-Lieferung für Lomé: Geo-Pins statt Adressen, Nachnahme in XOF,
+          Mobile Money, Fahrer-App offline-first.</p>
+        <p class="stack">Flutter · Express</p>
+        <p class="pills"><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>Togo POS</h3>
+        <p>Offline-Kasse für informelle Händler: Bluetooth-Bondruck, Lagerführung,
+          Mobile Money, OTR-Steuermodul.</p>
+        <p class="stack">Flutter · SQLite</p>
+        <p class="pills"><span class="pill prod">Produkt</span></p>
+      </article>
+
+      <article class="card">
+        <h3>TCHA AGRO</h3>
+        <p>Mehrsprachige Website und digitale Visitenkarte (DE/EN/FR) für das
+          TCHA AGRO Business Center in Togo.</p>
+        <p class="stack">Statisch</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/tcha-agro">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Agri-Aggregator</h3>
+        <p>Ankauf, Lager und Verkaufsmarge für Ernte-Aggregatoren — Verlust-KPI,
+          CSV-Stammdatenaustausch, komplett offline.</p>
+        <p class="stack">Vanilla JS</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/agri-aggregator">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Agri-Trace</h3>
+        <p>Chargen-Rückverfolgbarkeit für Agrar-Lieferketten: Ereigniskette, Split und
+          Merge, QR-Chargenpass, Rückruf-Simulation.</p>
+        <p class="stack">Vanilla JS</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/agri-trace">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Agri-Lease</h3>
+        <p>Verleih von Landmaschinen und Bewässerungstechnik: Buchungskalender,
+          Abrechnung, Wartungswarnung, Auslastung.</p>
+        <p class="stack">Vanilla JS</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/agri-lease">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Cold-Chain-Manager</h3>
+        <p>Solare Kühlraum-Verwaltung: Ein- und Auslagerung, Temperatur-Alarme,
+          Verderb-Risiko, Abrechnung pro Kiste.</p>
+        <p class="stack">Vanilla JS</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/cold-chain-manager">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Feed-Mill</h3>
+        <p>Futtermittel-Produktion steuern: Rezepturen, Herstellkosten, Lager und
+          Verkauf — FR/EN.</p>
+        <p class="stack">Vanilla JS</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/feed-mill">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Market-Link</h3>
+        <p>Matching zwischen Abnehmern und Erzeugern im Agrarhandel: Bedarfsmeldung,
+          Deckungsgrad, Zuverlässigkeits-Score, Preisboard.</p>
+        <p class="stack">Vanilla JS</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/market-link">Open Source ↗</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="group" data-group="tools" id="tools">
+    <h2>Werkzeuge &amp; Sichtbarkeit</h2>
+    <p class="note">Was man sofort ausprobieren kann — ohne Anmeldung, ohne
+      Installation.</p>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Prozess-Demos <span class="flag">10×</span></h3>
+        <p>Zehn interaktive Prozess-Demos aus „Prozess-Modellierung als Service“:
+          Simulation, KPIs, BPMN-2.0- und n8n-Export — direkt im Browser.</p>
+        <p class="stack">Vanilla JS, 0 Dependencies</p>
+        <p class="pills"><a class="pill live" href="https://rawkeep.com/demos/prozesse/">Ausprobieren ↗</a><span class="pill oss">Open Source</span></p>
+      </article>
+
+      <article class="card">
+        <h3>VBA Workflow Pro</h3>
+        <p>Offline-PWA: Datenregeln visuell bauen (WENN / SELECT CASE) und als
+          VBA-Automation exportieren, mit Charts und PDF-Ausgabe.</p>
+        <p class="stack">Vanilla JS PWA · Capacitor</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/vba-workflow-pro">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>FIM-CV</h3>
+        <p>Mehrsprachiges, ATS-optimiertes CV und Portfolio (DE/EN/FR).</p>
+        <p class="stack">Statisch · GitHub Pages</p>
+        <p class="pills"><a class="pill oss" href="https://github.com/Rawkeep/FIM-CV">Open Source ↗</a></p>
+      </article>
+
+      <article class="card">
+        <h3>rawkeep.com</h3>
+        <p>Die Agentur-Website samt KI-Ökosystem-Landkarte (DE/EN/FR) — statisch,
+          kein Framework, kein Tracking.</p>
+        <p class="stack">Statisch · Cloudflare</p>
+        <p class="pills"><a class="pill live" href="https://rawkeep.com">Live ↗</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <p class="empty" id="empty">Keine Projekte in dieser Domäne.</p>
+</div>
+
+<section class="how">
+  <div class="wrap">
+    <h2>Wie hier gebaut wird</h2>
+    <ul>
+      <li><b>Lokal-first</b><span>Der Standardfall ist: Daten bleiben auf dem Gerät
+        oder im eigenen Netz. Lokale LLMs statt Cloud-Zwang.</span></li>
+      <li><b>Deterministische Gates</b><span>Entscheidungen, Schwellwerte und Sperren
+        stehen in Code und Tests. Das Modell schlägt vor, der Code entscheidet.</span></li>
+      <li><b>Human-in-the-Loop</b><span>Autonomie wird verdient, nicht vorausgesetzt:
+        erst beobachten, dann vorschlagen, dann ausführen.</span></li>
+      <li><b>Offline und ohne CDN</b><span>Bibliotheken werden mitgeliefert, keine
+        externen Requests zur Laufzeit, kein Tracking.</span></li>
+      <li><b>DSGVO by design</b><span>Datensparsamkeit, Auswertung nur aggregiert,
+        Löschbarkeit von Anfang an mitgedacht.</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© Rawkeep · Frakibou Imqhamed</span>
+    <a href="https://rawkeep.com">rawkeep.com</a>
+    <a href="mailto:hi@rawkeep.com">hi@rawkeep.com</a>
+    <a href="https://github.com/Rawkeep">github.com/Rawkeep</a>
+    <span>📍 Köln/Rösrath</span>
+  </div>
+</footer>
+
+<script>
+// Filter — reine Progressive Enhancement: ohne JS sind alle Abschnitte sichtbar.
+(function(){
+  var chips  = document.querySelectorAll('#chips .chip');
+  var groups = document.querySelectorAll('section.group');
+  var empty  = document.getElementById('empty');
+
+  function apply(filter){
+    var visible = 0;
+    groups.forEach(function(g){
+      var show = (filter === 'alle' || g.dataset.group === filter);
+      g.hidden = !show;
+      if (show) visible++;
+    });
+    empty.style.display = visible ? 'none' : 'block';
+    chips.forEach(function(c){
+      c.setAttribute('aria-pressed', String(c.dataset.filter === filter));
+    });
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){ apply(c.dataset.filter); });
+  });
+})();
+</script>
+</body>
+</html>
