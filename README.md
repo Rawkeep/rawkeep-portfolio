@@ -43,7 +43,7 @@ dem Groß- und Außenhandel, in Software gegossen.
 | **Content-Pilot** | Deutsches KI-Content-Studio: eine Idee wird zu plattformgerechten Posts. Die Zeichenlimits erzwingt der Code, nicht das Modell. | Python · CLI + Web-UI | 🔓 [Code](https://github.com/Rawkeep/content-pilot) |
 | **VPS-Arena** | Always-on KI-Agent auf einem VPS, der Software-Builds on demand erzeugt; ein SQLite-Knowledge-Graph dient als Gedächtnis. | Python · SQLite · Ollama | 🔓 [Code](https://github.com/Rawkeep/vps-arena) |
 | **Folder-Agent** | Ein Agent, fest gebunden an genau einen lokalen Datenordner: liest PDF und Excel und arbeitet nur mit dem, was dort liegt. | Node · Express · Claude API | 🔓 [Code](https://github.com/Rawkeep/folder-agent) |
-| **devteam** | Autonomes Dev-Agenten-Team: Auftrag rein, getestetes und committetes Projekt raus. LLM-Rollen entwerfen und schreiben, deterministische Gates entscheiden. | Python · Claude/Ollama · Web-UI | 📦 |
+| **devteam — das Rawkeep-Werk** | Autonomes Dev-Team (LLM-Rollen entwerfen, deterministische Gates entscheiden) plus Architekt (Architektur-/Design-Briefing vor der ersten Zeile Code), Kundenseiten-Fabrik (komplette Webseite in Sekunden — 13 Branchen-Designs, Scroll-Effekte, mehrsprachig, auf Wunsch sofort live), Angebots-Generator und Go-Live-Kits (Sicherheits-Header, Uptime-/Qualitäts-Wächter, Monatsreport). Auch Mobile (Flutter). | Python · Claude/Ollama · Web-UI + App | 📦 |
 | **Workflow-Engine** | Selbstlernende Workflow-Engine mit Reifegradmodell (Observer → Autonomous) und Export-Fachmodul — der Vorläufer von ProzessOS. | Python · FastAPI · ChromaDB | 🧪 |
 | **AGENTIC** | Domain-isolierte Multi-Agent-Plattform: 36 autonome Agenten mit Tool-Use-Loop, Cron-Scheduler, Audit-Log und sechs Steuerungskanälen. | Python · Claude API · Docker | 📦 |
 | **OrgMind** | Lokale KI-Wissensplattform fürs Unternehmen: RAG-Chat, 25 Enterprise-Module, 2FA und RBAC, 100 % offline, EU-AI-Act-Dokumentation. | React · FastAPI · ChromaDB · Ollama | 📦 |
@@ -66,6 +66,7 @@ dem Groß- und Außenhandel, in Software gegossen.
 | **Circle Keeper** | Beziehungs-CRM: Balance-Monitor, Introvert-Mode, smarte Reminder. | React · Express · Multi-LLM (BYOK) | 🔓 [Code](https://github.com/Rawkeep/circle-keeper) |
 | **Care-Diary** | Lokal-first Gesundheitsverlauf für chronisch Erkrankte und Angehörige — alle Daten bleiben im Browser. Die App dokumentiert, der Arzt entscheidet. | TypeScript · PWA · IndexedDB | 🔓 [Code](https://github.com/Rawkeep/care-diary) |
 | **FlipFlow Pro** | Arbitrage-Engine über eBay, Etsy, Kleinanzeigen und Vinted mit KI-Scoring und Chrome-Extension. | React · Express | 📦 |
+| **Maison Mara** | Kundenwebseite für ein Kölner Beauty-Studio (Waxing · Sugaring · Facials): mobile-first, WhatsApp-Buchung, Preisliste, Scroll-Effekte — aus der Rawkeep Kundenseiten-Fabrik. | Statisch · design-kit · Cloudflare | 🟢 [Live](https://rawkeep.com/demos/maison-mara/) |
 
 ## Westafrika-Ökosystem
 
@@ -91,6 +92,7 @@ offline-first, FR/EN, ohne Build-Werkzeug lauffähig.
 | **Prozess-Demos** (10×) | Zehn interaktive Prozess-Demos aus „Prozess-Modellierung als Service“: Simulation, KPIs, BPMN-2.0- und n8n-Export — ohne Anmeldung ausprobierbar. | Vanilla JS, 0 Dependencies | 🟢 [Demos](https://rawkeep.com/demos/prozesse/) 🔓 |
 | **VBA Workflow Pro** | Offline-PWA: Datenregeln visuell bauen (WENN / SELECT CASE) und als VBA-Automation exportieren, mit Charts und PDF-Ausgabe. | Vanilla JS PWA · Capacitor | 🔓 [Code](https://github.com/Rawkeep/vba-workflow-pro) |
 | **FIM-CV** | Mehrsprachiges, ATS-optimiertes CV und Portfolio (DE/EN/FR). | Statisch · GitHub Pages | 🔓 [Code](https://github.com/Rawkeep/FIM-CV) |
+| **Stil-Galerie** | Vier Design-Stufen für Webseiten live vergleichen — von schlicht bis immersiv (Parallax, Scroll-Effekte), je Stufe eine fiktive Firma. So wählen Kunden ihren Stil. | Vanilla JS · design-kit (0 CDN) | 🟢 [Demo](https://rawkeep.com/demos/stile/) |
 | **rawkeep.com** | Die Agentur-Website samt KI-Ökosystem-Landkarte (DE/EN/FR) — statisch, kein Framework, kein Tracking. | Statisch · Cloudflare | 🟢 [rawkeep.com](https://rawkeep.com) |
 
 ---
