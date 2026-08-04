@@ -8,7 +8,7 @@ Human-in-the-Loop.
 > Entscheidungen, Grenzwerte und Freigaben liegen in deterministischem Code —
 > das Sprachmodell formuliert, es entscheidet nicht.
 
-🌐 [rawkeep.com](https://rawkeep.com) · ✉️ hi@rawkeep.com · 📍 Köln/Rösrath
+🌐 [rawkeep.com](https://rawkeep.com) · ✉️ hi@rawkeep.com · 📍 Köln/Raum Köln
 
 Diese Seite gibt es auch als Web-Ansicht: **[portfolio.rawkeep.com](https://portfolio.rawkeep.com)**
 (Quelle: [`index.html`](./index.html)).
@@ -120,4 +120,4 @@ Status-Kennzeichnung: 🟢 Live · 🔓 Open Source · 📦 Produkt (Quellcode n
 
 ---
 
-© Rawkeep · Frakibou Imqhamed · [rawkeep.com](https://rawkeep.com) · hi@rawkeep.com
+© Rawkeep · [rawkeep.com](https://rawkeep.com) · hi@rawkeep.com
